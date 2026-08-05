@@ -69,7 +69,7 @@ namespace Desktop.Base.ScreenSystem
 #if IPHONE ||SILVERLIGHT
                 CurrentKeyboardStates[i] = Keyboard.GetState();
 #else
-				CurrentKeyboardStates[i] = Keyboard.GetState((PlayerIndex)i);
+				CurrentKeyboardStates[i] = Keyboard.GetState();
 #endif
                 CurrentGamePadStates[i] = GamePad.GetState((PlayerIndex)i);
 
