@@ -41,6 +41,10 @@ namespace ACoZ.Screens
         //static bool frobnicate = true;
         private bool _playMusic = true;
         private Button _musicButton;
+#if DEBUG
+        private bool _showDebugOverlays;
+        private Button _debugButton;
+#endif
 
         //static int elf = 23;
 
@@ -62,6 +66,9 @@ namespace ACoZ.Screens
             base.LoadContent();
 
             this._playMusic = this.ScreenManager.IsMusicPlaying;
+#if DEBUG
+            this._showDebugOverlays = DebugSettings.ShowOverlays;
+#endif
 
             //Creates Menu
             this.CreateMenu();
@@ -74,6 +81,12 @@ namespace ACoZ.Screens
         void SetMenuEntryText()
         {
             this._musicButton.DisplayText = "Music: " + (this._playMusic ? "on" : "off");
+#if DEBUG
+            if (this._debugButton != null)
+            {
+                this._debugButton.DisplayText = "Debug: " + (this._showDebugOverlays ? "on" : "off");
+            }
+#endif
         }
         #endregion
 
@@ -108,7 +121,29 @@ namespace ACoZ.Screens
 
             this.PanelMenu.AddChild(this._musicButton);
 
-            //2. Back
+#if DEBUG
+            //2. Debug overlays
+            this._debugButton = new Button
+            {
+                TextVisible = true,
+                Font = this.ScreenManager.SpriteFonts.TittleFont,
+                TextSize = Button.FontSize.Big,
+                TextAlignment = Button.TextAlign.Centre,
+                Foreground = GlobalParameters.HudColor
+            };
+
+            this.SetMenuEntryText();
+
+            this._debugButton.Width = this._debugButton.TextWidth;
+            this._debugButton.Height = this._debugButton.TextHeight;
+            this._debugButton.Position = new Vector2(viewPortHalfWith - this._debugButton.Width / 2,
+                                                     this._musicButton.Position.Y + this._musicButton.Height + marginBetweenButtons);
+            this._debugButton.OnClicked += DebugMenuEntrySelected;
+
+            this.PanelMenu.AddChild(this._debugButton);
+#endif
+
+            //3. Back
             var backButton = new Button
             {
                 DisplayText = "Back",
@@ -121,7 +156,11 @@ namespace ACoZ.Screens
 
             backButton.Width = backButton.TextWidth;
             backButton.Height = backButton.TextHeight;
-            backButton.Position = new Vector2(viewPortHalfWith - backButton.Width / 2, this._musicButton.Position.Y + this._musicButton.Height + marginBetweenButtons);
+            var previousButton = this._musicButton;
+#if DEBUG
+            previousButton = this._debugButton;
+#endif
+            backButton.Position = new Vector2(viewPortHalfWith - backButton.Width / 2, previousButton.Position.Y + previousButton.Height + marginBetweenButtons);
             backButton.OnClicked += OnCancel;
 
             this.PanelMenu.AddChild(backButton);
@@ -164,6 +203,9 @@ namespace ACoZ.Screens
             {
                 this.ScreenManager.PlayMusic();
             }
+#if DEBUG
+            DebugSettings.ShowOverlays = this._showDebugOverlays;
+#endif
 
             base.OnCancel(sender);
         }
@@ -177,6 +219,15 @@ namespace ACoZ.Screens
 
             this.SetMenuEntryText();
         }
+
+#if DEBUG
+        void DebugMenuEntrySelected(Button sender)
+        {
+            this._showDebugOverlays = !this._showDebugOverlays;
+
+            this.SetMenuEntryText();
+        }
+#endif
         
 //#if WINDOWS_PHONE || WINDOWS ||XBOX
 //        protected override void OnCancel(PlayerIndex playerIndex)

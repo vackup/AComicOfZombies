@@ -649,7 +649,10 @@ namespace ACoZ.Screens
             //                   _hudLocation + new Vector2(0.0f, _timeHeight * 3.6f), Color.Yellow);
 
 #if DEBUG
-            spriteBatch.DrawInt32(ScreenManager.SpriteFonts.TextFont, (int) (GC.GetTotalMemory(false) / 1024), Vector2.Zero, Color.Yellow);
+            if (DebugSettings.ShowOverlays)
+            {
+                spriteBatch.DrawInt32(ScreenManager.SpriteFonts.TextFont, (int) (GC.GetTotalMemory(false) / 1024), Vector2.Zero, Color.Yellow);
+            }
 #endif
 
             if (_previusScore != this._level.Score)
