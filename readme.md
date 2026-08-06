@@ -56,3 +56,9 @@ Keyboard controls for the DesktopGL build:
 | `Up` / `Down` | Navigate menus |
 
 The gameplay movement currently uses `A`/`D`; the old up/down movement code is commented out. Gamepad input is also supported through MonoGame's standard gamepad mappings.
+
+## Content pipeline
+
+MonoGame content is built by the code-centric `ACoZ.ContentBuilder` project using MonoGame 3.8.5. The game project imports `ACoZ.ContentBuilder/BuildContent.targets`, so `dotnet build ACoZ/ACoZ.csproj` builds all 40 XNB assets into `ACoZ/bin/<Configuration>/net10.0/Content` before compilation.
+
+The builder preserves the former MGCB logical paths and settings for textures, sprite fonts, MP3/WAV audio, `Reach` graphics profile, and disabled compression. Runtime data files (`Content/**/*.txt`) remain ordinary files copied by `ACoZ.csproj`; they are intentionally not compiled as XNB content. Use `dotnet run --project ACoZ/ACoZ.csproj` to launch the game.
