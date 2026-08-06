@@ -39,3 +39,8 @@ Use short, imperative commit subjects, consistent with the history (for example,
 ## Assets, Licensing & Configuration
 
 Review `LICENSE` before redistributing code. The README states that code is GPL-licensed while graphics and other `Content/` assets remain copyrighted. Do not replace or publish assets without confirming their provenance and license. Keep machine-specific settings and generated files out of source control.
+
+
+## Visual Debugging
+
+Use a `Debug` build to inspect collision geometry. `ACoZ/Players/Player.cs` draws the player bounds in red and the knife/attack bounds in green; `ACoZ/Npc/Enemies/Enemy.cs` draws enemy bounds in blue and the vision rectangle in yellow. These are compile-time `#if DEBUG && !IPHONE` overlays, not a runtime toggle. `Release` builds omit them.

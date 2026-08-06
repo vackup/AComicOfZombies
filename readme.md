@@ -25,3 +25,34 @@ GPL.
 
 All of the data files and graphic assets (under the Content folder) remain copyrighted, 
 I mean, they are my property because I love them!!!!
+
+
+## Visual Debugging
+
+Build the game in `Debug` to enable the collision overlays. The current debug draw code is in `ACoZ/Players/Player.cs` and `ACoZ/Npc/Enemies/Enemy.cs`:
+
+- Player bounding box: red.
+- Player knife/attack box: green.
+- Enemy bounding box: blue.
+- Enemy spotlight/vision box: yellow.
+
+These overlays are compile-time diagnostics (`#if DEBUG && !IPHONE`), not a runtime option. Use `dotnet build -c Debug` and run `ACoZ/ACoZ.csproj`; use `Release` to hide them. They are filled rectangles, so they can obscure sprites while diagnosing collision alignment.
+
+
+## Controls
+
+Keyboard controls for the DesktopGL build:
+
+| Key | Action |
+| --- | --- |
+| `A` | Move left |
+| `D` | Move right |
+| `K` | Shoot with the current weapon |
+| `J` | Melee/knife attack |
+| `L` | Reload |
+| `O` | Switch weapon |
+| `Escape` | Pause/resume gameplay; cancel/back in menus |
+| `Space` or `Enter` | Confirm menu selections; continue after a level/status screen |
+| `Up` / `Down` | Navigate menus |
+
+The gameplay movement currently uses `A`/`D`; the old up/down movement code is commented out. Gamepad input is also supported through MonoGame's standard gamepad mappings.

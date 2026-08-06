@@ -59,7 +59,8 @@ namespace ACoZ.Levels
             // Todo: crear material propio para WP como hice con los contenidos de los personajes
             // Hay que hacer esto xq los graficos de iphone retina son de 960*640 y WP tiene una pantalla de 800*480
             // y hay que acomodar la altura
-#if WINDOWS_PHONE || WINDOWS
+#if WINDOWS_PHONE
+            // Legacy compensation for the Windows Phone layout only.
             const float desplazamientoY = -130.0f;
 #else
             const float desplazamientoY = 0.0f;
