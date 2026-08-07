@@ -1394,14 +1394,17 @@ namespace ACoZ.Players
 
 #if DEBUG && !IPHONE
             // Draw BoundingRectangle (for DEBUG purpouse)
-            if (_dummyTexture == null)
+            if (DebugSettings.ShowOverlays)
             {
-                _dummyTexture = new Texture2D(spriteBatch.GraphicsDevice, 1, 1);
-                _dummyTexture.SetData(new Color[] { Color.White });
-            }
+                if (_dummyTexture == null)
+                {
+                    _dummyTexture = new Texture2D(spriteBatch.GraphicsDevice, 1, 1);
+                    _dummyTexture.SetData(new Color[] { Color.White });
+                }
 
-            spriteBatch.Draw(_dummyTexture, BoundingRectangle, Color.Red);
-            spriteBatch.Draw(_dummyTexture, KnifeBoundingRectangle, Color.Green);
+                spriteBatch.Draw(_dummyTexture, BoundingRectangle, Color.Red);
+                spriteBatch.Draw(_dummyTexture, KnifeBoundingRectangle, Color.Green);
+            }
 #endif
             
             if (this.CurrentHealth >= 0 && this.DrawHealthBar)

@@ -256,14 +256,17 @@ namespace ACoZ.Npc.Enemies
 
 #if DEBUG && !IPHONE
             // Draw BoundingRectangle (for DEBUG purpouse)
-            if (_dummyTexture == null)
+            if (DebugSettings.ShowOverlays)
             {
-                _dummyTexture = new Texture2D(spriteBatch.GraphicsDevice, 1, 1);
-                _dummyTexture.SetData(new Color[] { Color.White });
-            }
+                if (_dummyTexture == null)
+                {
+                    _dummyTexture = new Texture2D(spriteBatch.GraphicsDevice, 1, 1);
+                    _dummyTexture.SetData(new Color[] { Color.White });
+                }
 
-            spriteBatch.Draw(_dummyTexture, BoundingRectangle, Color.Blue);
-            spriteBatch.Draw(_dummyTexture, SpotlightRectangle, Color.Yellow);
+                spriteBatch.Draw(_dummyTexture, BoundingRectangle, Color.Blue);
+                spriteBatch.Draw(_dummyTexture, SpotlightRectangle, Color.Yellow);
+            }
 #endif
         }
 
