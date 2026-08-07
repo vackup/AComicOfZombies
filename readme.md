@@ -9,6 +9,53 @@ It used to be a paid iOs game but it's not published anymore in the app store. C
 
 This is my little tribute to a piece of software that I love so much and it made me so happy.
 
+## Current desktop build
+
+The active port is the Windows DesktopGL version. The solution was updated to
+.NET 10 and MonoGame 3.8.5. The repository contains three projects:
+
+- `ACoZ`: the game executable and gameplay code.
+- `Desktop.Base`: reusable desktop UI, screen, and virtual-input helpers.
+- `ACoZ.ContentBuilder`: the code-centric MonoGame content pipeline used during
+  the build.
+
+The repository pins the .NET SDK through `global.json` (`10.0.301`). Install
+that SDK, then build or run the game from the repository root:
+
+```powershell
+dotnet restore ACoZ.DesktopGL.sln
+dotnet build ACoZ.DesktopGL.sln
+dotnet run --project ACoZ/ACoZ.csproj
+```
+
+The first build may take longer because it restores the MonoGame packages and
+builds the content tools. Build output is generated under `bin/` and `obj/`;
+these directories are local artifacts and should not be committed.
+
+## Content pipeline
+
+`ACoZ/Content/Content.mgcb` remains the source of truth for the game's assets.
+The `ACoZ.ContentBuilder` project invokes MonoGame's content pipeline before
+the game compilation and produces the XNB files in the selected output
+directory. Text data files under `Content/` are copied as ordinary files and
+are intentionally not compiled as XNB assets.
+
+The pipeline preserves the existing logical paths and settings for textures,
+sprite fonts, MP3/WAV audio, the `Reach` graphics profile, and disabled
+compression. This keeps the migrated desktop build compatible with the asset
+layout used by the original game.
+
+## Current desktop notes
+
+- The old iOS/App Store release is no longer published.
+- The main-menu Facebook action opens the project's historical
+  [Facebook page](https://www.facebook.com/acomicofzombies/).
+- The Windows-only “App Store” callback currently uses the same Facebook URL;
+  it is retained for compatibility with the legacy menu code.
+- There is no automated test project. Gameplay and rendering changes should be
+  checked by building and manually exercising the affected screen or input
+  path.
+
 ## License
 The code is all licensed under the terms of the [GPL (gnu public license)](https://github.com/vackup/AComicOfZombies/blob/master/LICENSE).
 You should read the entire license, but the gist of it is that you can do 
@@ -27,16 +74,32 @@ All of the data files and graphic assets (under the Content folder) remain copyr
 I mean, they are my property because I love them!!!!
 
 
-## Visual Debugging
+## Debug build and collision visualization
 
-Build the game in `Debug` to enable the collision overlays. The current debug draw code is in `ACoZ/Players/Player.cs` and `ACoZ/Npc/Enemies/Enemy.cs`:
+The `Debug` configuration includes a visual diagnostic mode for checking
+collision and enemy vision geometry. It is available when the game is compiled
+with the `DEBUG` symbol. In a Debug build, use the `Options` menu's `Debug`
+toggle to turn the overlays on or off; it is not a keyboard shortcut. The
+overlays are off by default.
 
-- Player bounding box: red.
-- Player knife/attack box: green.
-- Enemy bounding box: blue.
-- Enemy spotlight/vision box: yellow.
+Build and run the diagnostic version from the repository root:
 
-These overlays are compile-time diagnostics (`#if DEBUG && !IPHONE`), not a runtime option. Use `dotnet build -c Debug` and run `ACoZ/ACoZ.csproj`; use `Release` to hide them. They are filled rectangles, so they can obscure sprites while diagnosing collision alignment.
+```powershell
+dotnet build ACoZ/ACoZ.csproj -c Debug
+dotnet run --project ACoZ/ACoZ.csproj -c Debug
+```
+
+The debug drawing is guarded by `#if DEBUG && !IPHONE` and is implemented in
+`ACoZ/Players/Player.cs` and `ACoZ/Npc/Enemies/Enemy.cs`:
+
+- Red rectangle: player bounding box.
+- Green rectangle: player knife/melee attack box.
+- Blue rectangle: enemy bounding box.
+- Yellow rectangle: enemy spotlight/vision area.
+
+The rectangles are filled and can cover parts of the sprites. Use them to
+diagnose collision alignment, attack range, and enemy detection. Release builds
+do not include the Debug option or overlays.
 
 
 ## Controls
@@ -55,7 +118,9 @@ Keyboard controls for the DesktopGL build:
 | `Space` or `Enter` | Confirm menu selections; continue after a level/status screen |
 | `Up` / `Down` | Navigate menus |
 
-The gameplay movement currently uses `A`/`D`; the old up/down movement code is commented out. Gamepad input is also supported through MonoGame's standard gamepad mappings.
+The gameplay movement currently uses `A`/`D`; the old up/down movement code is
+commented out. Gamepad input is also supported through MonoGame's standard
+gamepad mappings.
 
 ## Content pipeline
 

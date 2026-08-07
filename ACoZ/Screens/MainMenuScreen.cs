@@ -228,7 +228,7 @@ namespace ACoZ.Screens
 #if WINDOWS || SILVERLIGHT
         private void GotoAppStore(Button sender)
         {
-            throw new Exception("url no definida");
+            //throw new Exception("url no definida");
 
             const string url = "https://www.facebook.com/acomicofzombies";
 

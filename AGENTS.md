@@ -2,11 +2,13 @@
 
 ## Project Structure & Module Organization
 
-This is a MonoGame DesktopGL game targeting `netcoreapp3.1`.
+This is a MonoGame DesktopGL game targeting `net10.0`. The required SDK is
+pinned in `global.json` (`10.0.301`).
 
 - `ACoZ/` contains the game executable: gameplay, screens, players, NPCs, weapons, levels, and shared helpers.
 - `ACoZ/Content/` contains MonoGame assets and build metadata (`Content.mgcb`), including sprites, fonts, sounds, tiles, and data files.
 - `Desktop.Base/` contains reusable desktop UI controls, screen-system helpers, and virtual input components.
+- `ACoZ.ContentBuilder/` contains the code-centric MonoGame content builder and its MSBuild targets. `ACoZ/ACoZ.csproj` imports these targets, so game builds compile the content automatically.
 - `Extras/` contains archived font/asset source packages; do not treat it as runtime content.
 - `ACoZ.DesktopGL.sln` is the top-level solution. Keep generated `bin/` and `obj/` output out of commits.
 
@@ -20,9 +22,22 @@ dotnet build ACoZ.DesktopGL.sln
 dotnet run --project ACoZ/ACoZ.csproj
 ```
 
-`restore` fetches the pinned MonoGame 3.8 packages, `build` compiles both projects and builds content, and `run` starts the DesktopGL game. The solution defines `Debug` and `Release` configurations; use `dotnet build -c Release` for a release build.
+`restore` fetches the pinned MonoGame 3.8.5 packages, `build` compiles the game, shared library, and content-builder projects, and builds the XNB assets before compilation. Runtime text data files are copied separately by `ACoZ.csproj`. `run` starts the DesktopGL game. The solution defines `Debug` and `Release` configurations; use `dotnet build -c Release ACoZ.DesktopGL.sln` for a release build.
 
-There is currently no automated test project. Validate gameplay changes by building successfully and manually exercising the affected screen, input path, or asset in a local run.
+The content builder can also be invoked through the game project:
+
+```powershell
+dotnet build ACoZ/ACoZ.csproj -c Debug
+```
+
+It uses `ACoZ/Content/Content.mgcb` as its source and writes generated assets
+under the game's configuration output directory. Do not edit generated XNB
+files directly.
+
+There is currently no automated test project. Validate gameplay, rendering,
+input, save-data, and content changes by building successfully and manually
+exercising the affected screen, input path, or asset in a local run. Include
+the manual scenario and result in pull-request descriptions.
 
 ## Coding Style & Naming Conventions
 
@@ -39,6 +54,11 @@ Use short, imperative commit subjects, consistent with the history (for example,
 ## Assets, Licensing & Configuration
 
 Review `LICENSE` before redistributing code. The README states that code is GPL-licensed while graphics and other `Content/` assets remain copyrighted. Do not replace or publish assets without confirming their provenance and license. Keep machine-specific settings and generated files out of source control.
+
+The legacy App Store menu callback is currently kept for compatibility and
+opens the project's Facebook URL. Do not treat it as an active store link or
+reintroduce the previous placeholder exception without a platform-specific
+destination.
 
 
 ## Visual Debugging
