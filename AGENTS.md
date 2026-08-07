@@ -47,6 +47,19 @@ Follow the existing C# style: four-space indentation, braces on their own lines,
 
 No test framework or coverage threshold is configured. For changes to gameplay, rendering, input, save data, or content, include a concise manual verification note in the pull request describing the scenario tested.
 
+## Branch Strategy
+
+Always create and use a feature branch before modifying the codebase or adding
+new files. Do not commit changes directly to `master` or `main`. Use a
+descriptive branch name, preferably with the `codex/` prefix, such as
+`codex/fix-menu-link` or `codex/add-debug-documentation`.
+
+Push the feature branch and create a pull request when the work is ready. The
+pull request must describe the changes, identify the affected areas, and
+include the build and manual verification results. Changes may be merged into
+the primary branch only after the pull request checks and review have verified
+the changes to be merged.
+
 ## Commit & Pull Request Guidelines
 
 Use short, imperative commit subjects, consistent with the history (for example, `Update readme.md` or `Add project files`). Keep commits focused. Pull requests should explain the user-visible or technical change, identify affected areas, mention build/manual test results, and include screenshots or a short recording for visual or gameplay changes. Link an issue when one exists.
